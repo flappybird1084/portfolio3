@@ -26,6 +26,7 @@ const REDIRECTS = {
   '/contact': '/#contact',
   '/index.html': '/',
   '/projects.html': '/projects',
+  '/other-projects.html': '/other-projects',
   '/blog.html': '/blog',
 };
 

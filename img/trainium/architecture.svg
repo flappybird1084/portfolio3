@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 750" width="740" height="750" font-family="Times New Roman, Times, serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+    </marker>
+  </defs>
+  <rect width="740" height="750" fill="white"/>
+
+  <g fill="white" stroke="black" stroke-width="1.2">
+    <!-- left: whole model -->
+    <rect x="60" y="40" width="280" height="36"/>
+    <rect x="60" y="100" width="280" height="52"/>
+    <rect x="60" y="176" width="280" height="36"/>
+    <rect x="60" y="240" width="280" height="52"/>
+    <rect x="60" y="340" width="280" height="52"/>
+    <rect x="60" y="420" width="280" height="52"/>
+    <circle cx="200" cy="520" r="14"/>
+    <rect x="60" y="560" width="280" height="36"/>
+
+    <!-- right: inside one layer -->
+    <rect x="390" y="20" width="335" height="575" stroke-dasharray="5 4"/>
+    <rect x="410" y="60" width="290" height="36"/>
+    <rect x="410" y="116" width="290" height="52"/>
+    <rect x="410" y="188" width="290" height="36"/>
+    <rect x="410" y="244" width="290" height="52"/>
+    <rect x="410" y="316" width="290" height="36"/>
+    <rect x="410" y="372" width="290" height="36"/>
+    <circle cx="555" cy="430" r="12"/>
+    <rect x="410" y="458" width="290" height="52"/>
+    <circle cx="555" cy="532" r="12"/>
+
+    <!-- n-gram -->
+    <rect x="410" y="620" width="290" height="110"/>
+  </g>
+
+  <g fill="none" stroke="black" stroke-width="1.2" marker-end="url(#a)">
+    <path d="M200,76 V98"/>
+    <path d="M200,152 V174"/>
+    <path d="M200,212 V238"/>
+    <path d="M200,292 V338"/>
+    <path d="M200,392 V418"/>
+    <path d="M200,472 V504"/>
+    <path d="M200,534 V558"/>
+    <path d="M60,266 C18,266 18,366 58,366"/>
+
+    <path d="M555,96 V114"/>
+    <path d="M555,168 V186"/>
+    <path d="M555,224 V242"/>
+    <path d="M555,296 V314"/>
+    <path d="M555,352 V370"/>
+    <path d="M555,408 V416"/>
+    <path d="M555,442 V456"/>
+    <path d="M555,510 V518"/>
+    <path d="M555,544 V560"/>
+    <path d="M555,106 H712 V430 H569"/>
+    <path d="M555,450 H712 V532 H569"/>
+
+    <path d="M410,675 H360 V520 H216"/>
+  </g>
+
+  <g fill="none" stroke="black" stroke-width="1" stroke-dasharray="3 3">
+    <path d="M340,266 L390,300"/>
+    <path d="M340,366 L390,300"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="200" y="63">input tokens (1,024 per row)</text>
+    <text x="200" y="121">token embedding</text>
+    <text x="200" y="141">+ λ · hashed bigram embedding (2^19 rows)</text>
+    <text x="200" y="199">RMSNorm (this is x0)</text>
+    <text x="200" y="261">layers 1 to 7</text>
+    <text x="200" y="281" font-size="13" font-style="italic">each output is saved for a skip</text>
+    <text x="200" y="361">layers 8 to 14</text>
+    <text x="200" y="381" font-size="13" font-style="italic">the mirrored layer's output is added in</text>
+    <text x="200" y="441">RMSNorm → output head (8,192 tokens)</text>
+    <text x="200" y="461">→ learned asymmetric softcap</text>
+    <text x="200" y="525" font-size="18">+</text>
+    <text x="288" y="512" font-size="12">bias on its guess</text>
+    <text x="200" y="583">next-token probabilities</text>
+    <text x="16" y="316" font-size="13" font-style="italic" transform="rotate(-90 16 316)">U-net skips</text>
+
+    <text x="555" y="44" font-weight="bold">inside each of the 14 layers</text>
+    <text x="555" y="83">a · x + b · x0 (a, b learned per layer)</text>
+    <text x="555" y="137">RMSNorm → q, k, v projections</text>
+    <text x="555" y="157">v += c · value embedding (3 tables)</text>
+    <text x="555" y="211">QK-norm, RoPE on half the head dims</text>
+    <text x="555" y="265">causal attention, 4 heads, only within</text>
+    <text x="555" y="285">the same document, learned sink per head</text>
+    <text x="555" y="339">learned per-head output gate</text>
+    <text x="555" y="395">output projection</text>
+    <text x="555" y="435" font-size="16">+</text>
+    <text x="555" y="479">RMSNorm → MLP 512 → 3,072 → 512</text>
+    <text x="555" y="499">ReLU² activation</text>
+    <text x="555" y="537" font-size="16">+</text>
+    <text x="555" y="580" font-size="13" font-style="italic">to the next layer</text>
+
+    <text x="555" y="644" font-weight="bold">n-gram model (context orders 3 to 16)</text>
+    <text x="555" y="666">counted from the training shards while</text>
+    <text x="555" y="686">the network trains; the longest matching</text>
+    <text x="555" y="706">context guesses one next token</text>
+  </g>
+</svg>
