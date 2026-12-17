@@ -79,6 +79,10 @@ page, and `/something.html` or `/something/` go to `/something`.
 
 ## Deploying
 
+`marked` is held at version 15 on purpose: versions 16 and up can only be
+loaded with `import`, and `require('marked')` crashes the server on older Node
+versions (which is what Vercel's first deploy hit).
+
 Pushing `main` deploys to Vercel. `vercel.json` tells Vercel this is an Express
 app, Vercel serves `public/` from its CDN, and everything else goes to `server.js`.
 
