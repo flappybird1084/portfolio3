@@ -1,0 +1,26 @@
+<%- include('partials/head', { title: 'blog - rian butala' }) %>
+<%- include('partials/nav', { section: 'blog' }) %>
+
+<div style="max-width: 59em; margin: 0 auto">
+
+<h1>blog</h1>
+
+<p>Write-ups of the things that don't fit in a README: the bugs that took a week, the ideas that didn't pan out, and the occasional one that did.</p>
+
+<%# One line for each post in content/blog/, newest first %>
+<ul>
+<% for (const post of posts) { %>
+  <li><a href="/blog/<%= post.slug %>"><%= post.title %></a> (<%= post.date %>)<br>
+    <%= post.summary %></li>
+<% } %>
+</ul>
+
+</div>
+
+<div style="max-width: 59em; margin: 0 auto">
+<hr>
+<p><i><a href="/">back home</a></i></p>
+</div>
+
+</body>
+</html>

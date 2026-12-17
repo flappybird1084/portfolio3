@@ -1,0 +1,13 @@
+<%# The "source | live demo" line for a project. Only the links the project has are shown. %>
+<p>
+  <a target="_blank" href="<%= project.source %>">source</a>
+<% if (project.demo) { %>
+  | <a target="_blank" href="<%= project.demo %>">live demo</a>
+<% } %>
+<% if (project.devpost) { %>
+  | <a target="_blank" href="<%= project.devpost %>">devpost</a>
+<% } %>
+<% if (project.writeup) { %>
+  | <a href="<%= project.writeup %>">write-up</a>
+<% } %>
+</p>

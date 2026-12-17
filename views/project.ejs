@@ -1,0 +1,24 @@
+<%- include('partials/head', { title: project.title + ' - rian butala' }) %>
+<%- include('partials/nav', { section: 'projects' }) %>
+
+<div style="max-width: 59em; margin: 0 auto">
+
+<h1><%= project.title %></h1>
+
+<p><i><%= project.tagline %></i></p>
+
+<%- include('partials/project-links', { project: project }) %>
+
+<%# The rest is the markdown from content/projects/<slug>.md, turned into HTML %>
+<%- project.html %>
+
+</div>
+
+
+<div style="max-width: 59em; margin: 0 auto">
+<hr>
+<p><i><a href="/projects">back to projects</a></i></p>
+</div>  
+
+</body>
+</html>

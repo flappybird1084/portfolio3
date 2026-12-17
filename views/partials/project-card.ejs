@@ -1,0 +1,19 @@
+<%# One project's box on /projects and /other-projects. %>
+<div style="flex: 1 1 45%; min-width: min(100%, 320px); padding: 0 10px; box-sizing: border-box">
+
+<h2>
+  <a href="/projects/<%= project.slug %>"><%= project.title %></a>
+<% if (project.award) { %>
+  <i>(<%= project.award %>)</i>
+<% } %>
+</h2>
+
+<p><%= project.summary %></p>
+
+<% if (project.image) { %>
+<img style="max-width: 100%" src="<%= project.image %>" width="<%= project.imageWidth %>" alt="<%= project.imageAlt %>">
+<% } %>
+
+<%- include('project-links', { project: project }) %>
+
+</div>

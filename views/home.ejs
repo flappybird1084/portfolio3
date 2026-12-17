@@ -1,0 +1,73 @@
+<%- include('partials/head', { title: 'rian butala' }) %>
+<%- include('partials/nav', { section: 'home' }) %>
+
+  <div style="max-width: 59em; margin: 0 auto">
+
+  <img style="max-width: 100%" src="/img/headshot.jpeg" width="180" align="left" hspace="15" alt="me, up a mountain">
+
+  <h1>rian butala</h1>
+
+  <!-- <p>CS major at UCLA. I reimplement modern ML from the papers up in PyTorch: diffusion, world models, LLMs, because I
+    personally only trust things I can rebuild myself.</p> -->
+    <p>CS at UCLA. Trying to grasp and control the geometric beauty of learning.</p>
+    <p>Previously: diffusion, world models, LLMs for fun</p>
+
+  <br clear="left">
+
+  <hr>
+
+  <div id="blog-separator" style="display: flex; flex-direction:row">
+  <div id="currently-etc" style="flex: 1">
+  <h2>currently</h2>
+
+  <ul>
+    <!-- <li>Research assistant at UCLA, working with neural recordings and decision transformers. I joined the lab
+      during my senior year of high school and stayed on.</li> -->
+      <li>Research at UCLA. Experimenting with interpretability in networks that mimic live rats (we have their brain data too!). </li>
+    <!-- <li>Writing the software at WakeMates, where it's just me and the founder getting the product out the
+      door.</li> -->
+      <li>Building something cool at WakeMates with the founder.</li>
+    <!-- <li>Working on my <a target="_blank" href="https://github.com/flappybird1084/thonk-v2">fourth language model</a>
+      with spicy new architectures like MLA, PLE, adaLN-Zero, SwiGLU, RMSNorm and some other questionable features
+      like NoPE and product-key memory layers.</li> -->
+    <li>Working on <a target="_blank" href="https://github.com/flappybird1084/thonk-v2">rianGPT v4</a>
+      with 20+ billion token stages on the AI Safety @ UCLA servers.</li>
+      <li>Persistently trying to understand the math behind reinforcement learning and scaled compute. Reach out if you're also reading the scaling book!</li>
+    <li>[10/2026] working on <a target='_blank' href="https://github.com/xerneas3318/NeuroZip">neurozip</a>, my hackathon project that got funded for research</li>
+    <li>[12/2026] trying to ablate and improve <a target="_blank" href="https://www.lumine2-ai.org/">lumine 2, a generalist model for video games</a></li>
+  </ul>
+
+  <h2>before ucla</h2>
+
+  <!-- <p>I went to Stratford Preparatory, where I founded the aerospace club and we built autonomous long-range RC
+    aircraft on Pixhawk, ArduPilot, and ExpressLRS. I also built <a target="_blank"
+      href="https://github.com/flappybird1084/vesta">a theft-detection system</a> that the school actually ran, played
+    a lot of tennis, and came out a National Merit Finalist.</p> -->
+  
+    <ul>
+      <li>went to stratford preparatory high school, largely chudded around but got some nice experience in robotics (team cap/vice pres/software lead)</li>
+      <li>started the aerospace engineering club. built autonomous long range rc aircraft on pixhawk, ardupilot, and expresslrs</li>
+      <li>got funded by the school to build a theft detection system</li>
+    </ul>
+
+  <h2 id="contact">contact</h2>
+
+  <!-- <p>Email is the fastest way to reach me: <a href="mailto:rianbutala@gmail.com">rianbutala@gmail.com</a>. My code
+    is on <a target="_blank" href="https://github.com/flappybird1084">github</a> and my trained models are on <a
+      target="_blank" href="https://huggingface.co/flappybird1084">huggingface</a>.</p> -->
+  <p>email me at <a href="mailto:rianbutala@gmail.com">rianbutala@gmail.com</a> or message me on discord <a target='_blank' href="https://discord.app">@umpiff</a></p>
+
+  </div>
+  <div id="blog-posts" style="flex: 1; border-left:1.5px solid black; padding-left: 1em;">
+    <%- include('partials/blog-preview', { posts: posts }) %>
+    <!-- <iframe src="/blog-preview" style="width: 100%; height: 100vh; border: none; border-left: 2px solid black;"></iframe> -->
+
+  </div>
+  </div>
+  </div>
+
+  <div style="max-width: 59em; margin: 0 auto"><hr></div>
+
+</body>
+
+</html>

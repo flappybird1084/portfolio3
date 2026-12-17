@@ -1,0 +1,25 @@
+<%- include('partials/head', { title: 'other projects - rian butala' }) %>
+<%# Nothing in the nav is bold here, so "projects" stays a link back to /projects %>
+<%- include('partials/nav', { section: 'other-projects' }) %>
+
+<div style="max-width: 64em; margin: 0 auto; text-align: center">
+
+<h1>other projects</h1>
+
+<p>The rest of what I've built. Everything here has source code too.</p>
+
+<%# One box for each project in content/projects/ that isn't featured %>
+<div style="display: flex; flex-wrap: wrap; justify-content: center">
+<% for (const project of projects) { %>
+<%- include('partials/project-card', { project: project }) %>
+<% } %>
+</div>
+
+</div>
+
+<hr>
+
+<p><i><a href="/projects">back to projects</a></i></p>
+
+</body>
+</html>

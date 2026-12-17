@@ -1,0 +1,30 @@
+<%# The links at the top of every page. The section you're in is bold instead of a link. %>
+<div style="max-width: 59em; margin: 0 auto">
+<p style="overflow: hidden">
+<span style="float: right">
+  <a target="_blank" href="/resume.pdf">resume</a> |
+  <a target="_blank" href="https://github.com/flappybird1084">github</a> |
+  <a target="_blank" href="https://huggingface.co/flappybird1084">huggingface</a> |
+  <a target="_blank" href="https://www.linkedin.com/in/rianbutala">linkedin</a> |
+  <a href="mailto:rianbutala@gmail.com">email</a>
+</span>
+<% if (section === 'home') { %>
+  <b>home</b> |
+<% } else { %>
+  <a href="/">home</a> |
+<% } %>
+<% if (section === 'projects') { %>
+  <b>projects</b> |
+<% } else { %>
+  <a href="/projects">projects</a> |
+<% } %>
+<% if (section === 'blog') { %>
+  <b>blog</b>
+<% } else { %>
+  <a href="/blog">blog</a>
+<% } %>
+</p>
+
+<hr>
+
+</div>

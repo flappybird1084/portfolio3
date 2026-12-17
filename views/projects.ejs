@@ -1,0 +1,28 @@
+<%- include('partials/head', { title: 'projects - rian butala' }) %>
+<%- include('partials/nav', { section: 'projects' }) %>
+
+<div style="max-width: 64em; margin: 0 auto; text-align: center">
+
+<h1>projects</h1>
+
+<p>Roughly ordered by how much they hurt to build. Everything has source code, and the live demos are all real, so feel free to poke at them.</p>
+
+<%# One box for each project with "featured: yes" in content/projects/ %>
+<div style="display: flex; flex-wrap: wrap; justify-content: center">
+<% for (const project of projects) { %>
+<%- include('partials/project-card', { project: project }) %>
+<% } %>
+</div>
+
+<p style="padding: 30px 0">Want more? See other projects here: <a href="/other-projects">other projects</a></p>
+
+</div>
+
+<div style="max-width: 64em; margin: 0 auto; ">
+<hr>
+
+<p><i><a href="/">back home</a></i></p>
+</div>
+
+</body>
+</html>

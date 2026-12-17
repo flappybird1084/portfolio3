@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: post.title + ' - rian butala' }) %>
+<%- include('partials/nav', { section: 'blog' }) %>
+
+<div style="max-width: 59em; margin: 0 auto">
+
+<h1><%= post.title %></h1>
+
+<p><i><%= post.date %></i></p>
+
+<%# The rest is the markdown from content/blog/<slug>.md, turned into HTML %>
+<%- post.html %>
+
+</div>
+
+<div style="max-width: 59em; margin: 0 auto">
+<hr>
+
+<p><i><a href="/blog">back to the blog</a></i></p>
+</div>
+
+</body>
+</html>

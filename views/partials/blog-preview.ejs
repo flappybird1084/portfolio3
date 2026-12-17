@@ -1,0 +1,9 @@
+<h2>recent blog posts</h2>
+<ul>
+<% for (const post of posts) { %>
+  <li><a href="/blog/<%= post.slug %>"><%= post.title %></a> (<%= post.date %>)<br>
+    <%= post.summary %></li>
+<% } %>
+</ul>
+
+</div>
